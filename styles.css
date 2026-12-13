@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('files/fonts/libre-baskerville-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Gloock';
+  src: url('files/fonts/gloock-latin-400-normal.woff2') format('woff2');
+}
+
+body {
+  background-color: #0047fc;
+  color: white;
+  font-family: 'Libre Baskerville';
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Gloock';
+}
