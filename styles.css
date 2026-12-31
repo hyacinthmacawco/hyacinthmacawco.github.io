@@ -46,6 +46,10 @@ a:hover { text-decoration: underline; }
   place-items: center;
   width: 42px;
   height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .site-logo img {
