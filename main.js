@@ -19,8 +19,9 @@ function renderBottomBar() {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "mode-button";
-  button.textContent = state.view === "platforms" ? "Platforms" : "Divisions";
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3M20 17H5l3 3"/></svg>';
   button.setAttribute("aria-label", "Switch to " + (state.view === "platforms" ? "divisions" : "platforms"));
+  button.title = "Switch to " + (state.view === "platforms" ? "Divisions" : "Platforms");
   button.addEventListener("click", () => {
     state.view = state.view === "platforms" ? "divisions" : "platforms";
     const items = state.view === "platforms" ? platforms : divisions;
