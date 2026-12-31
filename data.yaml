@@ -1,3 +1,7 @@
+company:
+  name: Hyacinth Macaw
+  logo: files/favicon.png
+
 divisions:
   - Indigo Bunting
   - Bowerbird
