@@ -10,16 +10,13 @@
 </head>
 <body>
   <header class="top-bar">
-    <div class="site-title" id="site-title" role="button" tabindex="0" aria-label="Show about Hyacinth Macaw" aria-pressed="false">Hyacinth Macaw</div>
-    <nav class="view-switch" aria-label="Browse by">
-      <button type="button" data-view="platforms" aria-pressed="true">Platforms</button>
-      <button type="button" data-view="divisions" aria-pressed="false">Divisions</button>
-    </nav>
+    <div class="product-tabs" id="product-tabs" role="tablist" aria-label="Products"></div>
+    <a class="site-logo" id="site-title" href="#" aria-label="About Hyacinth Macaw" aria-pressed="false"><img src="files/favicon.png" alt="Hyacinth Macaw"></a>
   </header>
 
   <main class="main-content">
     <section id="browse-view">
-      <div class="product-selector"><div class="product-tabs" id="product-tabs" role="tablist" aria-label="Products"></div><div class="product-actions" id="product-actions" aria-label="Product links"></div></div>
+      <div class="product-selector"><div class="product-actions" id="product-actions" aria-label="Product links"></div></div>
       <section class="product-content" aria-live="polite">
         <a class="product-link" id="product-link" target="_blank" rel="noopener noreferrer"></a>
         <div id="parts-list" class="parts-list"></div>
