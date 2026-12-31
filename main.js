@@ -56,7 +56,6 @@ const products = [
     name: "Salp",
     division: "Indigo Bunting",
     platform: "JSDelivr",
-    url: "https://www.jsdelivr.com/package/gh/hyacinthmacawco/salp",
     entries: []
   },
   {
