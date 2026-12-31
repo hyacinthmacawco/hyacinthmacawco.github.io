@@ -83,7 +83,7 @@ a:hover { text-decoration: underline; }
   color: #fff;
   box-shadow: 0 1px 3px rgba(0,0,0,.12);
 }
-.product-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
+.product-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; margin-left: auto; }
  .product-action {
   display: grid;
   place-items: center;
