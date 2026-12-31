@@ -131,7 +131,7 @@ a:hover { text-decoration: underline; }
  .bottom-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   width: 100%;
 }
@@ -141,6 +141,7 @@ a:hover { text-decoration: underline; }
   flex: 0 0 auto;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
 }
 
 .mode-button {
@@ -161,10 +162,12 @@ a:hover { text-decoration: underline; }
 
 .bottom-items {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: flex-start;
   gap: 2px;
-  width: 100%;
+  width: auto;
+  min-width: 0;
   min-height: 44px;
   overflow-x: auto;
   padding: 3px;
