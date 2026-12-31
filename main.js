@@ -22,7 +22,18 @@ const products = [
     platform: "YouTube",
     url: "https://www.youtube.com/@hmemeraldtanager",
     entries: [
-      { title: "Alien Story playlist", url: "https://youtube.com/playlist?list=PLPcY3PoVN_Tc" }
+      { title: "S1 E1", url: "https://youtube.com/watch?v=jt8U74ubDww" },
+      { title: "S1 E2", url: "https://youtube.com/watch?v=7uk1fLECDB4" },
+      { title: "S1 E3", url: "https://youtube.com/watch?v=ilUO6GlyfPE" },
+      { title: "S1 E4", url: "https://youtube.com/watch?v=PiTskOhBd18" },
+      { title: "S1 E5", url: "https://youtube.com/watch?v=awOJ1wnX6Vc" },
+      { title: "S1 E6", url: "https://youtube.com/watch?v=G-sF_yTvLQ4" },
+      { title: "S1 E7", url: "https://youtube.com/watch?v=OzEl3uwB26M" },
+      { title: "S2 E1", url: "https://youtube.com/watch?v=M0Bt6pUDxXE" },
+      { title: "S2 E2", url: "https://youtube.com/watch?v=kjv-Z4XkQJo" },
+      { title: "S2 E3", url: "https://youtube.com/watch?v=kJk43yq5Igo" },
+      { title: "S2 E4", url: "https://youtube.com/watch?v=M3Bdyh72QoY" },
+      { title: "S2 E5", url: "https://youtube.com/watch?v=P-pkz4CTpLs" }
     ]
   },
   {
@@ -39,7 +50,9 @@ const products = [
     division: "Bowerbird",
     platform: "YouTube",
     url: "https://www.youtube.com/@hmbowerbird",
-    entries: []
+    entries: [
+      { title: "S1 E1", url: "https://youtube.com/watch?v=XIS6J-PcbPs" }
+    ]
   },
   {
     name: "Placebo",
