@@ -19,7 +19,7 @@ function renderBottomBar() {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "mode-button";
-  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3M20 17H5l3 3"/></svg>';
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1"/><rect x="13.5" y="4" width="7" height="7" rx="1"/><rect x="3.5" y="13" width="7" height="7" rx="1"/><rect x="13.5" y="13" width="7" height="7" rx="1"/></svg>';
   button.setAttribute("aria-label", "Switch to " + (state.view === "platforms" ? "divisions" : "platforms"));
   button.title = "Switch to " + (state.view === "platforms" ? "Divisions" : "Platforms");
   button.addEventListener("click", () => {
@@ -164,9 +164,9 @@ async function initialize() {
       document.title = data.company.name || document.title;
       siteTitle.setAttribute("aria-label", "About " + (data.company.name || "the company"));
       const logo = siteTitle.querySelector("img");
-      if (logo && data.company.logo) logo.src = data.company.logo;
+      if (logo) logo.src = "files/favicon-transparent.png";
       const favicon = document.querySelector('link[rel="icon"]');
-      if (favicon && data.company.logo) favicon.href = data.company.logo;
+      if (favicon) favicon.href = "files/favicon-transparent.png";
     }
     divisions = data.divisions || [];
     platforms = data.platforms || [];
