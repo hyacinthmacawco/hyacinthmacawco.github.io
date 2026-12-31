@@ -162,7 +162,7 @@ a:hover { text-decoration: underline; }
 .bottom-items {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2px;
   width: 100%;
   min-height: 44px;
