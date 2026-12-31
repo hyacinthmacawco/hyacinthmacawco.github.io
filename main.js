@@ -106,6 +106,27 @@ const siteTitle = document.querySelector("#site-title");
 function renderBottomBar() {
   const items = state.view === "platforms" ? platforms : divisions;
   bottomItems.replaceChildren();
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "bottom-item view-toggle";
+  toggle.setAttribute("aria-label", "Switch to " + (state.view === "platforms" ? "divisions" : "platforms"));
+  const toggleIcon = document.createElement("span");
+  toggleIcon.className = "item-icon";
+  toggleIcon.setAttribute("aria-hidden", "true");
+  toggleIcon.textContent = state.view === "platforms" ? "⇄" : "⇆";
+  const toggleLabel = document.createElement("span");
+  toggleLabel.className = "item-label";
+  toggleLabel.textContent = state.view === "platforms" ? "Platforms" : "Divisions";
+  toggle.append(toggleIcon, toggleLabel);
+  toggle.addEventListener("click", () => {
+    state.view = state.view === "platforms" ? "divisions" : "platforms";
+    state.selection = state.view === "platforms" ? platforms[0].name : divisions[0].name;
+    renderBottomBar();
+    renderProducts();
+  });
+  bottomItems.append(toggle);
+
   for (const item of items) {
     const button = document.createElement("button");
     button.type = "button";
@@ -229,29 +250,12 @@ function renderView() {
   siteTitle.setAttribute("aria-pressed", String(state.about));
 }
 
-const toggleAbout = () => {
+const toggleAbout = event => {
+  event.preventDefault();
   state.about = !state.about;
   renderView();
 };
 siteTitle.addEventListener("click", toggleAbout);
-siteTitle.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    toggleAbout();
-  }
-});
-
-document.querySelectorAll(".view-switch button").forEach(button => {
-  button.addEventListener("click", () => {
-    state.view = button.dataset.view;
-    state.selection = state.view === "platforms" ? platforms[0].name : divisions[0].name;
-    document.querySelectorAll(".view-switch button").forEach(item =>
-      item.setAttribute("aria-pressed", String(item === button))
-    );
-    renderBottomBar();
-    renderProducts();
-  });
-});
 
 renderAbout();
 renderBottomBar();
