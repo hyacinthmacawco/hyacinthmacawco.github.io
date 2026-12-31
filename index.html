@@ -10,7 +10,7 @@
 </head>
 <body>
   <header class="top-bar">
-    <button class="site-title" id="site-title" type="button" aria-label="Show about Hyacinth Macaw" aria-pressed="false">Hyacinth Macaw</button>
+    <div class="site-title" id="site-title" role="button" tabindex="0" aria-label="Show about Hyacinth Macaw" aria-pressed="false">Hyacinth Macaw</div>
     <nav class="view-switch" aria-label="Browse by">
       <button type="button" data-view="platforms" aria-pressed="true">Platforms</button>
       <button type="button" data-view="divisions" aria-pressed="false">Divisions</button>
@@ -19,10 +19,10 @@
 
   <main class="main-content">
     <section id="browse-view">
-      <div class="product-tabs" id="product-tabs" role="tablist" aria-label="Products"></div>
+      <div class="product-selector"><div class="product-tabs" id="product-tabs" role="tablist" aria-label="Products"></div><div class="product-actions" id="product-actions" aria-label="Product links"></div></div>
       <section class="product-content" aria-live="polite">
         <a class="product-link" id="product-link" target="_blank" rel="noopener noreferrer"></a>
-        <ul id="parts-list"></ul>
+        <div id="parts-list" class="parts-list"></div>
       </section>
     </section>
     <section class="about-view" id="about-view" hidden aria-label="About Hyacinth Macaw">
