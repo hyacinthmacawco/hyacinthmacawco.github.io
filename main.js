@@ -13,11 +13,13 @@ const siteTitle = document.querySelector("#site-title");
 
 function renderBottomBar() {
   bottomItems.replaceChildren();
+  const modeButtons = document.querySelector("#mode-buttons");
+  modeButtons.replaceChildren();
 
   for (const view of ["platforms", "divisions"]) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "bottom-item mode-tab" + (state.view === view ? " selected" : "");
+    button.className = "mode-button" + (state.view === view ? " selected" : "");
     button.setAttribute("aria-pressed", String(state.view === view));
     button.textContent = view === "platforms" ? "Platforms" : "Divisions";
     button.addEventListener("click", () => {
@@ -28,7 +30,7 @@ function renderBottomBar() {
       renderBottomBar();
       renderProducts();
     });
-    bottomItems.append(button);
+    modeButtons.append(button);
   }
 
   const items = state.view === "platforms" ? platforms : divisions;
@@ -38,7 +40,17 @@ function renderBottomBar() {
     button.type = "button";
     button.className = "bottom-item choice-tab" + (state.selection === name ? " selected" : "");
     button.setAttribute("aria-pressed", String(state.selection === name));
-    button.textContent = name;
+    if (typeof item === "object" && item.icon) {
+      const icon = document.createElement("img");
+      icon.src = item.icon;
+      icon.alt = "";
+      icon.setAttribute("aria-hidden", "true");
+      button.append(icon);
+    }
+    const label = document.createElement("span");
+    label.className = "item-label";
+    label.textContent = name;
+    button.append(label);
     button.addEventListener("click", () => {
       state.selection = name;
       renderBottomBar();
