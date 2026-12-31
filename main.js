@@ -13,50 +13,47 @@ const siteTitle = document.querySelector("#site-title");
 
 function renderBottomBar() {
   bottomItems.replaceChildren();
-  const modeButtons = document.querySelector("#mode-buttons");
-  modeButtons.replaceChildren();
+  const modeButton = document.querySelector("#mode-buttons");
+  modeButton.replaceChildren();
 
-  for (const view of ["platforms", "divisions"]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "mode-button" + (state.view === view ? " selected" : "");
-    button.setAttribute("aria-pressed", String(state.view === view));
-    button.textContent = view === "platforms" ? "Platforms" : "Divisions";
-    button.addEventListener("click", () => {
-      if (state.view === view) return;
-      state.view = view;
-      const items = view === "platforms" ? platforms : divisions;
-      state.selection = items[0]?.name || items[0] || "";
-      renderBottomBar();
-      renderProducts();
-    });
-    modeButtons.append(button);
-  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "mode-button";
+  button.textContent = state.view === "platforms" ? "Platforms" : "Divisions";
+  button.setAttribute("aria-label", "Switch to " + (state.view === "platforms" ? "divisions" : "platforms"));
+  button.addEventListener("click", () => {
+    state.view = state.view === "platforms" ? "divisions" : "platforms";
+    const items = state.view === "platforms" ? platforms : divisions;
+    state.selection = items[0]?.name || items[0] || "";
+    renderBottomBar();
+    renderProducts();
+  });
+  modeButton.append(button);
 
   const items = state.view === "platforms" ? platforms : divisions;
   for (const item of items) {
     const name = typeof item === "string" ? item : item.name;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "bottom-item choice-tab" + (state.selection === name ? " selected" : "");
-    button.setAttribute("aria-pressed", String(state.selection === name));
+    const choice = document.createElement("button");
+    choice.type = "button";
+    choice.className = "bottom-item choice-tab" + (state.selection === name ? " selected" : "");
+    choice.setAttribute("aria-pressed", String(state.selection === name));
     if (typeof item === "object" && item.icon) {
       const icon = document.createElement("img");
       icon.src = item.icon;
       icon.alt = "";
       icon.setAttribute("aria-hidden", "true");
-      button.append(icon);
+      choice.append(icon);
     }
     const label = document.createElement("span");
     label.className = "item-label";
     label.textContent = name;
-    button.append(label);
-    button.addEventListener("click", () => {
+    choice.append(label);
+    choice.addEventListener("click", () => {
       state.selection = name;
       renderBottomBar();
       renderProducts();
     });
-    bottomItems.append(button);
+    bottomItems.append(choice);
   }
 }
 
