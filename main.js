@@ -20,8 +20,8 @@ const products = [
     name: "Alien Story",
     division: "Emerald Tanager",
     platform: "YouTube",
-    url: "https://www.youtube.com/@hmemeraldtanager",
-    entries: [
+    url: "https://youtube.com/playlist?list=PLPcY3PoVN_Tc",
+    parts: [
       { title: "S1 E1", url: "https://youtube.com/watch?v=jt8U74ubDww" },
       { title: "S1 E2", url: "https://youtube.com/watch?v=7uk1fLECDB4" },
       { title: "S1 E3", url: "https://youtube.com/watch?v=ilUO6GlyfPE" },
@@ -41,7 +41,8 @@ const products = [
     division: "Emerald Tanager",
     platform: "Itch",
     url: "https://hyacinthmacawco.itch.io/rustbucket",
-    entries: [
+    source: "https://github.com/hyacinthmacawco/rustbucket",
+    parts: [
       { title: "Rustbucket", url: "https://hyacinthmacawco.itch.io/rustbucket" }
     ]
   },
@@ -49,8 +50,8 @@ const products = [
     name: "The Identity Knot",
     division: "Bowerbird",
     platform: "YouTube",
-    url: "https://www.youtube.com/@hmbowerbird",
-    entries: [
+    url: "https://youtube.com/playlist?list=PLcFHgJVd29l0",
+    parts: [
       { title: "S1 E1", url: "https://youtube.com/watch?v=XIS6J-PcbPs" }
     ]
   },
@@ -58,8 +59,8 @@ const products = [
     name: "Placebo",
     division: "Gray Catbird",
     platform: "Substack",
-    url: "https://hmplacebo.substack.com/",
-    entries: [
+    url: "https://hmplacebo.substack.com",
+    parts: [
       { title: "It's Tiiime!", url: "https://hmplacebo.substack.com/p/its-tiiime" },
       { title: "Some Meditative/Frustrating Writing/Reading", url: "https://hmplacebo.substack.com/p/some-meditativefrustrating-writingreading" },
       { title: "A Catma", url: "https://hmplacebo.substack.com/p/a-dogma-of-bruno" }
@@ -69,21 +70,23 @@ const products = [
     name: "Salp",
     division: "Indigo Bunting",
     platform: "JSDelivr",
-    entries: []
+    parts: []
   },
   {
     name: "Coral",
     division: "Indigo Bunting",
     platform: "Progressive Web App",
     url: "https://coral.hyacinthmacawco-63f.workers.dev",
-    entries: []
+    source: "https://github.com/hyacinthmacawco/coral",
+    parts: []
   },
   {
     name: "Piddock",
     division: "Indigo Bunting",
     platform: "Progressive Web App",
     url: "https://piddock.hyacinthmacawco-63f.workers.dev",
-    entries: [
+    source: "https://github.com/hyacinthmacawco/piddock",
+    parts: [
       { title: "v0.0.1", url: "https://github.com/hyacinthmacawco/piddock/releases/tag/v0.0.1" },
       { title: "v0.0.2", url: "https://github.com/hyacinthmacawco/piddock/releases/tag/v0.0.2" }
     ]
@@ -94,6 +97,7 @@ const state = { view: "platforms", selection: platforms[0].name, product: produc
 const tabs = document.querySelector("#product-tabs");
 const bottomItems = document.querySelector("#bottom-items");
 const productLink = document.querySelector("#product-link");
+const productActions = document.querySelector("#product-actions");
 const partsList = document.querySelector("#parts-list");
 const browseView = document.querySelector("#browse-view");
 const aboutView = document.querySelector("#about-view");
@@ -154,32 +158,49 @@ function renderProducts() {
   }
 
   const product = visible.find(item => item.name === state.product);
-  productLink.hidden = !product?.url;
+  productLink.hidden = true;
   productLink.removeAttribute("href");
   productLink.textContent = "";
+  productActions.replaceChildren();
   partsList.replaceChildren();
 
   if (!product) return;
-  if (product.url) {
-    productLink.href = product.url;
-    productLink.textContent = "Open " + product.name;
-  }
 
-  for (const entry of product.entries) {
-    const li = document.createElement("li");
+  const addAction = (url, label, svg) => {
+    if (!url) return;
     const link = document.createElement("a");
-    link.href = entry.url;
+    link.className = "product-action";
+    link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = entry.title;
-    li.append(link);
-    partsList.append(li);
+    link.setAttribute("aria-label", label);
+    link.title = label;
+    link.innerHTML = svg;
+    productActions.append(link);
+  };
+
+  addAction(product.url, "Open " + product.name, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>');
+  addAction(product.source, "View " + product.name + " source code", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>');
+
+  for (const part of product.parts) {
+    const element = document.createElement("div");
+    element.className = "part";
+    element.textContent = part.title;
+    if (part.url) {
+      const link = document.createElement("a");
+      link.href = part.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = part.title;
+      element.replaceChildren(link);
+    }
+    partsList.append(element);
   }
-  if (!product.entries.length) {
-    const li = document.createElement("li");
-    li.className = "empty-parts";
-    li.textContent = "No entries listed";
-    partsList.append(li);
+  if (!product.parts.length) {
+    const element = document.createElement("div");
+    element.className = "empty-parts";
+    element.textContent = "No parts listed";
+    partsList.append(element);
   }
 }
 
@@ -208,9 +229,16 @@ function renderView() {
   siteTitle.setAttribute("aria-pressed", String(state.about));
 }
 
-siteTitle.addEventListener("click", () => {
+const toggleAbout = () => {
   state.about = !state.about;
   renderView();
+};
+siteTitle.addEventListener("click", toggleAbout);
+siteTitle.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    toggleAbout();
+  }
 });
 
 document.querySelectorAll(".view-switch button").forEach(button => {
