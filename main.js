@@ -150,6 +150,14 @@ async function initialize() {
     const response = await fetch("data.yaml");
     if (!response.ok) throw new Error("Could not load data.yaml (" + response.status + ")");
     const data = jsyaml.load(await response.text());
+    if (data.company) {
+      document.title = data.company.name || document.title;
+      siteTitle.setAttribute("aria-label", "About " + (data.company.name || "the company"));
+      const logo = siteTitle.querySelector("img");
+      if (logo && data.company.logo) logo.src = data.company.logo;
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon && data.company.logo) favicon.href = data.company.logo;
+    }
     divisions = data.divisions || [];
     platforms = data.platforms || [];
     products = data.products || [];
