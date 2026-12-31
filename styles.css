@@ -38,6 +38,7 @@ a:hover { text-decoration: underline; }
   gap: 16px;
   min-height: 76px;
   padding: 14px 24px;
+  background: #0068e3;
 }
 
 .site-logo {
@@ -66,7 +67,7 @@ a:hover { text-decoration: underline; }
   min-width: 0;
   padding: 3px;
   border-radius: 7px;
-  background: #005dc9;
+  background: transparent;
 }
 .product-tab {
   padding: 8px 14px;
@@ -79,7 +80,7 @@ a:hover { text-decoration: underline; }
 }
 .product-tab.active {
   background: #99c9ff;
-  color: #004da8;
+  color: #fff;
   box-shadow: 0 1px 3px rgba(0,0,0,.12);
 }
 .product-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
@@ -94,6 +95,7 @@ a:hover { text-decoration: underline; }
 }
 .product-action:hover { background: rgba(0, 48, 130, .2); }
 .product-action svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.main-content { width: calc(100% - 48px); margin: 16px 24px; }
 .parts-list { display: flex; flex-direction: column; gap: 8px; }
 .part { line-height: 1.7; }
 
@@ -116,14 +118,14 @@ a:hover { text-decoration: underline; }
   left: 0;
   min-height: 60px;
   padding: 8px 12px;
-  background: #005dc9;
+  background: #0068e3;
   box-shadow: 0 -8px 24px rgba(0, 45, 120, .12);
 }
 
  .bottom-controls {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 8px;
   width: 100%;
 }
@@ -136,16 +138,20 @@ a:hover { text-decoration: underline; }
 }
 
 .mode-button {
-  padding: 8px 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
   border: 0;
+  border-radius: 5px;
   background: transparent;
   color: #fff;
-  font-size: 13px;
-  font-weight: 700;
   cursor: pointer;
 }
 
-.mode-button.selected { color: #99c9ff; }
+.mode-button:hover { background: rgba(0, 48, 130, .2); }
+.mode-button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .bottom-items {
   display: flex;
@@ -157,7 +163,7 @@ a:hover { text-decoration: underline; }
   overflow-x: auto;
   padding: 3px;
   border-radius: 7px;
-  background: rgba(0, 48, 130, .24);
+  background: transparent;
   scrollbar-width: thin;
 }
 
@@ -180,7 +186,7 @@ a:hover { text-decoration: underline; }
 
 .bottom-item.selected {
   background: #99c9ff;
-  color: #004da8;
+  color: #fff;
   box-shadow: 0 1px 3px rgba(0,0,0,.12);
 }
 
@@ -190,11 +196,12 @@ a:hover { text-decoration: underline; }
 @media (max-width: 600px) {
   .top-bar { min-height: 68px; padding: 12px 16px; gap: 8px; }
   .site-logo { width: 36px; height: 36px; }
-  .main-content { width: calc(100% - 32px); margin-top: 12px; }
+  .main-content { width: calc(100% - 32px); margin: 12px 16px; }
   .product-tab { padding: 8px 10px; font-size: 13px; }
   .product-action { width: 34px; height: 34px; }
   .bottom-bar { padding: 7px 8px; }
-  .bottom-controls { justify-content: flex-start; overflow-x: auto; }
-  .bottom-items { justify-content: flex-start; width: auto; flex: 1 0 auto; }
+  .bottom-controls { justify-content: flex-start; overflow: visible; }
+  .mode-buttons { margin-left: auto; }
+  .bottom-items { justify-content: flex-start; width: auto; flex: 1 1 auto; min-width: 0; }
   .bottom-item { padding: 8px 10px; }
 }
