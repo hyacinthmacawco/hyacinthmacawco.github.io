@@ -52,7 +52,9 @@ function renderBottomBar() {
     label.textContent = name;
     choice.append(label);
     choice.addEventListener("click", () => {
+      state.about = false;
       state.selection = name;
+      renderView();
       renderBottomBar();
       renderProducts();
     });
@@ -76,7 +78,10 @@ function renderProducts() {
     button.setAttribute("aria-selected", String(!state.about && state.product === product.name));
     button.textContent = product.name;
     button.addEventListener("click", () => {
+      state.about = false;
       state.product = product.name;
+      renderView();
+      renderBottomBar();
       renderProducts();
     });
     tabs.append(button);
