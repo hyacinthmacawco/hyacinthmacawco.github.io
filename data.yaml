@@ -1,0 +1,100 @@
+divisions:
+  - Indigo Bunting
+  - Bowerbird
+  - Gray Catbird
+  - Emerald Tanager
+
+platforms:
+  - name: YouTube
+    icon: https://cdn.simpleicons.org/youtube/ffffff
+  - name: Substack
+    icon: https://cdn.simpleicons.org/substack/ffffff
+  - name: JSDelivr
+    icon: https://cdn.simpleicons.org/jsdelivr/ffffff
+  - name: Itch
+    icon: https://cdn.simpleicons.org/itchdotio/ffffff
+  - name: Progressive Web App
+    icon: https://cdn.simpleicons.org/pwa/ffffff
+
+products:
+  - name: Alien Story
+    division: Emerald Tanager
+    platform: YouTube
+    url: https://youtube.com/playlist?list=PLPcY3PoVN_Tc
+    parts:
+      - title: S1 E1
+        url: https://youtube.com/watch?v=jt8U74ubDww
+      - title: S1 E2
+        url: https://youtube.com/watch?v=7uk1fLECDB4
+      - title: S1 E3
+        url: https://youtube.com/watch?v=ilUO6GlyfPE
+      - title: S1 E4
+        url: https://youtube.com/watch?v=PiTskOhBd18
+      - title: S1 E5
+        url: https://youtube.com/watch?v=awOJ1wnX6Vc
+      - title: S1 E6
+        url: https://youtube.com/watch?v=G-sF_yTvLQ4
+      - title: S1 E7
+        url: https://youtube.com/watch?v=OzEl3uwB26M
+      - title: S2 E1
+        url: https://youtube.com/watch?v=M0Bt6pUDxXE
+      - title: S2 E2
+        url: https://youtube.com/watch?v=kjv-Z4XkQJo
+      - title: S2 E3
+        url: https://youtube.com/watch?v=kJk43yq5Igo
+      - title: S2 E4
+        url: https://youtube.com/watch?v=M3Bdyh72QoY
+      - title: S2 E5
+        url: https://youtube.com/watch?v=P-pkz4CTpLs
+
+  - name: Rustbucket
+    division: Emerald Tanager
+    platform: Itch
+    url: https://hyacinthmacawco.itch.io/rustbucket
+    source: https://github.com/hyacinthmacawco/rustbucket
+    parts:
+      - title: Rustbucket
+        url: https://hyacinthmacawco.itch.io/rustbucket
+
+  - name: The Identity Knot
+    division: Bowerbird
+    platform: YouTube
+    url: https://youtube.com/playlist?list=PLcFHgJVd29l0
+    parts:
+      - title: S1 E1
+        url: https://youtube.com/watch?v=XIS6J-PcbPs
+
+  - name: Placebo
+    division: Gray Catbird
+    platform: Substack
+    url: https://hmplacebo.substack.com
+    parts:
+      - title: It's Tiiime!
+        url: https://hmplacebo.substack.com/p/its-tiiime
+      - title: Some Meditative/Frustrating Writing/Reading
+        url: https://hmplacebo.substack.com/p/some-meditativefrustrating-writingreading
+      - title: A Catma
+        url: https://hmplacebo.substack.com/p/a-dogma-of-bruno
+
+  - name: Salp
+    division: Indigo Bunting
+    platform: JSDelivr
+    parts: []
+
+  - name: Coral
+    division: Indigo Bunting
+    platform: Progressive Web App
+    url: https://coral.hyacinthmacawco-63f.workers.dev
+    source: https://github.com/hyacinthmacawco/coral
+    parts: []
+
+  - name: Piddock
+    division: Indigo Bunting
+    platform: Progressive Web App
+    url: https://piddock.hyacinthmacawco-63f.workers.dev
+    source: https://github.com/hyacinthmacawco/piddock
+    parts:
+      - title: v0.0.1
+        url: https://github.com/hyacinthmacawco/piddock/releases/tag/v0.0.1
+      - title: v0.0.2
+        url: https://github.com/hyacinthmacawco/piddock/releases/tag/v0.0.2
