@@ -19,7 +19,9 @@ function renderBottomBar() {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "mode-button";
-  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1"/><rect x="13.5" y="4" width="7" height="7" rx="1"/><rect x="3.5" y="13" width="7" height="7" rx="1"/><rect x="13.5" y="13" width="7" height="7" rx="1"/></svg>';
+  button.innerHTML = state.view === "platforms"
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5M8 10h.01M16 10h.01"/></svg>';
   button.setAttribute("aria-label", "Switch to " + (state.view === "platforms" ? "divisions" : "platforms"));
   button.title = "Switch to " + (state.view === "platforms" ? "Divisions" : "Platforms");
   button.addEventListener("click", () => {
@@ -36,7 +38,7 @@ function renderBottomBar() {
     const name = typeof item === "string" ? item : item.name;
     const choice = document.createElement("button");
     choice.type = "button";
-    choice.className = "bottom-item choice-tab" + (state.selection === name ? " selected" : "");
+    choice.className = "bottom-item choice-tab" + (!state.about && state.selection === name ? " selected" : "");
     choice.setAttribute("aria-pressed", String(state.selection === name));
     if (typeof item === "object" && item.icon) {
       const icon = document.createElement("img");
@@ -68,10 +70,10 @@ function renderProducts() {
   for (const product of visible) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "product-tab" + (state.product === product.name ? " active" : "");
+    button.className = "product-tab" + (!state.about && state.product === product.name ? " active" : "");
     button.id = "tab-" + product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     button.setAttribute("role", "tab");
-    button.setAttribute("aria-selected", String(state.product === product.name));
+    button.setAttribute("aria-selected", String(!state.about && state.product === product.name));
     button.textContent = product.name;
     button.addEventListener("click", () => {
       state.product = product.name;
@@ -153,6 +155,8 @@ function renderView() {
 siteTitle.addEventListener("click", () => {
   state.about = !state.about;
   renderView();
+  renderBottomBar();
+  renderProducts();
 });
 
 async function initialize() {
