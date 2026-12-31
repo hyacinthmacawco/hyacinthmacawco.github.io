@@ -1,102 +1,10 @@
-const divisions = [
-  { name: "Indigo Bunting" },
-  { name: "Bowerbird" },
-  { name: "Gray Catbird" },
-  { name: "Emerald Tanager" }
-];
+let divisions = [];
+let platforms = [];
+let products = [];
 
-const platforms = [
-  { name: "YouTube", icon: "https://cdn.simpleicons.org/youtube/ffffff" },
-  { name: "Substack", icon: "https://cdn.simpleicons.org/substack/ffffff" },
-  { name: "JSDelivr", icon: "https://cdn.simpleicons.org/jsdelivr/ffffff" },
-  { name: "Itch", icon: "https://cdn.simpleicons.org/itchdotio/ffffff" },
-  { name: "Progressive Web App", icon: "https://cdn.simpleicons.org/pwa/ffffff" }
-];
-
-// Product entries are maintained here as structured data.
-// Each entry is rendered as a direct link when its URL is available.
-const products = [
-  {
-    name: "Alien Story",
-    division: "Emerald Tanager",
-    platform: "YouTube",
-    url: "https://youtube.com/playlist?list=PLPcY3PoVN_Tc",
-    parts: [
-      { title: "S1 E1", url: "https://youtube.com/watch?v=jt8U74ubDww" },
-      { title: "S1 E2", url: "https://youtube.com/watch?v=7uk1fLECDB4" },
-      { title: "S1 E3", url: "https://youtube.com/watch?v=ilUO6GlyfPE" },
-      { title: "S1 E4", url: "https://youtube.com/watch?v=PiTskOhBd18" },
-      { title: "S1 E5", url: "https://youtube.com/watch?v=awOJ1wnX6Vc" },
-      { title: "S1 E6", url: "https://youtube.com/watch?v=G-sF_yTvLQ4" },
-      { title: "S1 E7", url: "https://youtube.com/watch?v=OzEl3uwB26M" },
-      { title: "S2 E1", url: "https://youtube.com/watch?v=M0Bt6pUDxXE" },
-      { title: "S2 E2", url: "https://youtube.com/watch?v=kjv-Z4XkQJo" },
-      { title: "S2 E3", url: "https://youtube.com/watch?v=kJk43yq5Igo" },
-      { title: "S2 E4", url: "https://youtube.com/watch?v=M3Bdyh72QoY" },
-      { title: "S2 E5", url: "https://youtube.com/watch?v=P-pkz4CTpLs" }
-    ]
-  },
-  {
-    name: "Rustbucket",
-    division: "Emerald Tanager",
-    platform: "Itch",
-    url: "https://hyacinthmacawco.itch.io/rustbucket",
-    source: "https://github.com/hyacinthmacawco/rustbucket",
-    parts: [
-      { title: "Rustbucket", url: "https://hyacinthmacawco.itch.io/rustbucket" }
-    ]
-  },
-  {
-    name: "The Identity Knot",
-    division: "Bowerbird",
-    platform: "YouTube",
-    url: "https://youtube.com/playlist?list=PLcFHgJVd29l0",
-    parts: [
-      { title: "S1 E1", url: "https://youtube.com/watch?v=XIS6J-PcbPs" }
-    ]
-  },
-  {
-    name: "Placebo",
-    division: "Gray Catbird",
-    platform: "Substack",
-    url: "https://hmplacebo.substack.com",
-    parts: [
-      { title: "It's Tiiime!", url: "https://hmplacebo.substack.com/p/its-tiiime" },
-      { title: "Some Meditative/Frustrating Writing/Reading", url: "https://hmplacebo.substack.com/p/some-meditativefrustrating-writingreading" },
-      { title: "A Catma", url: "https://hmplacebo.substack.com/p/a-dogma-of-bruno" }
-    ]
-  },
-  {
-    name: "Salp",
-    division: "Indigo Bunting",
-    platform: "JSDelivr",
-    parts: []
-  },
-  {
-    name: "Coral",
-    division: "Indigo Bunting",
-    platform: "Progressive Web App",
-    url: "https://coral.hyacinthmacawco-63f.workers.dev",
-    source: "https://github.com/hyacinthmacawco/coral",
-    parts: []
-  },
-  {
-    name: "Piddock",
-    division: "Indigo Bunting",
-    platform: "Progressive Web App",
-    url: "https://piddock.hyacinthmacawco-63f.workers.dev",
-    source: "https://github.com/hyacinthmacawco/piddock",
-    parts: [
-      { title: "v0.0.1", url: "https://github.com/hyacinthmacawco/piddock/releases/tag/v0.0.1" },
-      { title: "v0.0.2", url: "https://github.com/hyacinthmacawco/piddock/releases/tag/v0.0.2" }
-    ]
-  }
-];
-
-const state = { view: "platforms", selection: platforms[0].name, product: products[0].name, about: false };
+const state = { view: "divisions", selection: "", product: "", about: false };
 const tabs = document.querySelector("#product-tabs");
 const bottomItems = document.querySelector("#bottom-items");
-const productLink = document.querySelector("#product-link");
 const productActions = document.querySelector("#product-actions");
 const partsList = document.querySelector("#parts-list");
 const browseView = document.querySelector("#browse-view");
@@ -104,51 +12,35 @@ const aboutView = document.querySelector("#about-view");
 const siteTitle = document.querySelector("#site-title");
 
 function renderBottomBar() {
-  const items = state.view === "platforms" ? platforms : divisions;
   bottomItems.replaceChildren();
 
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "bottom-item view-toggle";
-  toggle.setAttribute("aria-label", "Switch to " + (state.view === "platforms" ? "divisions" : "platforms"));
-  const toggleIcon = document.createElement("span");
-  toggleIcon.className = "item-icon";
-  toggleIcon.setAttribute("aria-hidden", "true");
-  toggleIcon.textContent = state.view === "platforms" ? "⇄" : "⇆";
-  const toggleLabel = document.createElement("span");
-  toggleLabel.className = "item-label";
-  toggleLabel.textContent = state.view === "platforms" ? "Platforms" : "Divisions";
-  toggle.append(toggleIcon, toggleLabel);
-  toggle.addEventListener("click", () => {
-    state.view = state.view === "platforms" ? "divisions" : "platforms";
-    state.selection = state.view === "platforms" ? platforms[0].name : divisions[0].name;
-    renderBottomBar();
-    renderProducts();
-  });
-  bottomItems.append(toggle);
-
-  for (const item of items) {
+  for (const view of ["platforms", "divisions"]) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "bottom-item" + (state.selection === item.name ? " selected" : "");
-    button.setAttribute("aria-pressed", String(state.selection === item.name));
-    const icon = document.createElement("span");
-    icon.className = "item-icon";
-    icon.setAttribute("aria-hidden", "true");
-    if (state.view === "platforms" && item.icon) {
-      const image = document.createElement("img");
-      image.src = item.icon;
-      image.alt = "";
-      icon.append(image);
-    } else {
-      icon.textContent = "✳";
-    }
-    const label = document.createElement("span");
-    label.className = "item-label";
-    label.textContent = item.name;
-    button.append(icon, label);
+    button.className = "bottom-item mode-tab" + (state.view === view ? " selected" : "");
+    button.setAttribute("aria-pressed", String(state.view === view));
+    button.textContent = view === "platforms" ? "Platforms" : "Divisions";
     button.addEventListener("click", () => {
-      state.selection = item.name;
+      if (state.view === view) return;
+      state.view = view;
+      const items = view === "platforms" ? platforms : divisions;
+      state.selection = items[0]?.name || items[0] || "";
+      renderBottomBar();
+      renderProducts();
+    });
+    bottomItems.append(button);
+  }
+
+  const items = state.view === "platforms" ? platforms : divisions;
+  for (const item of items) {
+    const name = typeof item === "string" ? item : item.name;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "bottom-item choice-tab" + (state.selection === name ? " selected" : "");
+    button.setAttribute("aria-pressed", String(state.selection === name));
+    button.textContent = name;
+    button.addEventListener("click", () => {
+      state.selection = name;
       renderBottomBar();
       renderProducts();
     });
@@ -179,12 +71,8 @@ function renderProducts() {
   }
 
   const product = visible.find(item => item.name === state.product);
-  productLink.hidden = true;
-  productLink.removeAttribute("href");
-  productLink.textContent = "";
   productActions.replaceChildren();
   partsList.replaceChildren();
-
   if (!product) return;
 
   const addAction = (url, label, svg) => {
@@ -203,21 +91,22 @@ function renderProducts() {
   addAction(product.url, "Open " + product.name, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>');
   addAction(product.source, "View " + product.name + " source code", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>');
 
-  for (const part of product.parts) {
+  for (const part of product.parts || []) {
     const element = document.createElement("div");
     element.className = "part";
-    element.textContent = part.title;
     if (part.url) {
       const link = document.createElement("a");
       link.href = part.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = part.title;
-      element.replaceChildren(link);
+      element.append(link);
+    } else {
+      element.textContent = part.title;
     }
     partsList.append(element);
   }
-  if (!product.parts.length) {
+  if (!(product.parts || []).length) {
     const element = document.createElement("div");
     element.className = "empty-parts";
     element.textContent = "No parts listed";
@@ -229,12 +118,13 @@ function renderAbout() {
   const list = document.querySelector("#about-list");
   list.replaceChildren();
   for (const division of divisions) {
+    const name = typeof division === "string" ? division : division.name;
     const item = document.createElement("li");
     const heading = document.createElement("strong");
-    heading.textContent = division.name;
+    heading.textContent = name;
     item.append(heading);
     const nested = document.createElement("ul");
-    for (const product of products.filter(entry => entry.division === division.name)) {
+    for (const product of products.filter(entry => entry.division === name)) {
       const productItem = document.createElement("li");
       productItem.textContent = product.name;
       nested.append(productItem);
@@ -250,13 +140,28 @@ function renderView() {
   siteTitle.setAttribute("aria-pressed", String(state.about));
 }
 
-const toggleAbout = event => {
-  event.preventDefault();
+siteTitle.addEventListener("click", () => {
   state.about = !state.about;
   renderView();
-};
-siteTitle.addEventListener("click", toggleAbout);
+});
 
-renderAbout();
-renderBottomBar();
-renderProducts();
+async function initialize() {
+  try {
+    const response = await fetch("data.yaml");
+    if (!response.ok) throw new Error("Could not load data.yaml (" + response.status + ")");
+    const data = jsyaml.load(await response.text());
+    divisions = data.divisions || [];
+    platforms = data.platforms || [];
+    products = data.products || [];
+    state.selection = divisions[0] || "";
+    state.product = products.find(product => product.division === state.selection)?.name || "";
+    renderAbout();
+    renderBottomBar();
+    renderProducts();
+  } catch (error) {
+    console.error(error);
+    partsList.textContent = "Company data could not be loaded.";
+  }
+}
+
+initialize();
