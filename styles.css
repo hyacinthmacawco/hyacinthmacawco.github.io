@@ -53,6 +53,12 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
 }
 
+.site-logo {
+  border-radius: 5px;
+}
+.site-logo[aria-pressed="true"] {
+  background: #99c9ff;
+}
 .site-logo img {
   display: block;
   width: 100%;
